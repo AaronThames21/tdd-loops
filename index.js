@@ -12,6 +12,11 @@
  */
 export function echo(word, n) {
   // TODO
+  let out = "";
+  for (let i = 0; i < n; i++) {
+    out += word;
+  }
+  return out;
 }
 
 /**
@@ -28,6 +33,13 @@ export function echo(word, n) {
  */
 export function echoWithSpace(word, n) {
   // TODO
+  if (word === "" || n <= 0) return "";
+  let out = "";
+  for (let i = 0; i < n; i++) {
+    if (i > 0) out += " ";
+    out += word;
+  }
+  return out;
 }
 
 /**
@@ -43,6 +55,11 @@ export function echoWithSpace(word, n) {
  */
 export function sumTo(n) {
   // TODO
+  let sum = 0;
+  for (let i = 1; i <= n; i++) {
+    sum += i
+  }
+  return sum;
 }
 
 /**
@@ -59,6 +76,11 @@ export function sumTo(n) {
  */
 export function sumFromTo(a, z) {
   // TODO
+  let sum = 0;
+  for(let i = a; i <= z; i++) {
+    sum += i;
+  }
+  return sum;
 }
 
 /**
@@ -74,6 +96,9 @@ export function sumFromTo(a, z) {
  */
 export function countdown(n) {
   // TODO
+  for (let i = n; i >= 1; i--) {
+    console.log(i);
+  }
 }
 
 /**
@@ -89,6 +114,11 @@ export function countdown(n) {
  */
 export function sumOddsToN(n) {
   // TODO
+  let sum = 0;
+  for (let i = 1; i <= n; i +=2) {
+    sum += i;
+  }
+  return sum;
 }
 
 /**
@@ -109,6 +139,17 @@ export function sumOddsToN(n) {
  */
 export function getGrowthTime(start, target) {
   // TODO
+  if (start <= 0) return undefined;
+
+  let minutes = 0;
+  let cells = start;
+
+  while (cells < target) {
+    cells *= 2;
+    minutes += 20;
+  }
+  return minutes
+
 }
 
 /**
@@ -129,6 +170,16 @@ export function getGrowthTime(start, target) {
  */
 export function getCompoundTime(start, rate, target) {
   // TODO
+  if (start <= 0 || rate <= 0) return undefined;
+
+  let years = 0;
+  let amount = start;
+
+  while (amount < target) {
+    amount *= 1+ rate;
+    years += 1;
+  }
+  return years;
 }
 
 /**
